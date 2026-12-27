@@ -1,5 +1,9 @@
 
-const API_URL = "http://localhost:3000/api/auth";
+const SERVER_URL = (
+  import.meta.env.VITE_SERVER_URL || "http://localhost:3000"
+).replace(/\/$/, "");
+
+const API_URL = `${SERVER_URL}/api/auth`;
 
 export interface AuthResponse {
   success: boolean;
