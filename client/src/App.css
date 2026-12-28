@@ -1690,3 +1690,346 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   UNOVERSE - FULL SCREEN MOBILE GAME
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  /* Compact navbar */
+  .navbar {
+    height: 48px;
+    width: calc(100% - 20px);
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 17px;
+  }
+
+  /* Arena occupies available screen */
+  .live-game-section {
+    width: 100%;
+    margin: 0;
+    padding: 5px 8px 0;
+  }
+
+  .arena-heading {
+    margin-bottom: 7px;
+    gap: 5px;
+  }
+
+  .arena-heading h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+
+  .arena-subtitle {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+
+  .turn-pill {
+    padding: 6px 8px;
+    font-size: 7px;
+    white-space: nowrap;
+  }
+
+  .arena-panel {
+    width: 100%;
+    padding: 8px 6px;
+    border-radius: 12px;
+  }
+
+  .arena-statusbar {
+    padding: 0 3px 7px;
+  }
+
+  .turn-copy {
+    gap: 3px;
+  }
+
+  .turn-copy strong {
+    font-size: 10px;
+  }
+
+  .active-color-label {
+    font-size: 7px;
+  }
+
+  .active-color-value {
+    font-size: 9px;
+  }
+
+  /* Compact table area */
+  .table-seating-area {
+    width: 100%;
+    height: clamp(235px, 36svh, 310px);
+    min-height: 235px;
+    margin: 2px auto;
+    overflow: hidden;
+  }
+
+  .table-seat {
+    width: clamp(75px, 23vw, 100px);
+    min-height: 67px;
+    padding: 5px;
+    border-radius: 8px;
+  }
+
+  .opponent-card-top {
+    min-height: 17px;
+    gap: 4px;
+  }
+
+  .opponent-avatar {
+    width: 17px;
+    height: 17px;
+    font-size: 8px;
+  }
+
+  .seat-number,
+  .playing-indicator {
+    font-size: 6px;
+  }
+
+  .opponent-name {
+    margin-top: 3px;
+    font-size: 8px;
+  }
+
+  .mini-player-hand {
+    width: 55px;
+    height: 15px;
+    margin-top: 3px;
+  }
+
+  .mini-uno-card {
+    width: 12px;
+    height: 15px;
+    font-size: 4px;
+  }
+
+  .opponent-card-bottom {
+    margin-top: 2px;
+    font-size: 7px;
+  }
+
+  .uno-mini-badge {
+    padding: 2px 4px;
+    font-size: 6px;
+  }
+
+  .catch-uno-button {
+    margin-top: 3px;
+    padding: 4px;
+    font-size: 7px;
+  }
+
+  /* Center table */
+  .uno-table {
+    width: 56%;
+    min-width: 0;
+    height: clamp(145px, 23svh, 190px);
+    padding: 7px;
+    border-radius: 50%;
+  }
+
+  .table-topline,
+  .table-bottomline {
+    font-size: 5px;
+    gap: 3px;
+  }
+
+  .table-play-area {
+    height: calc(100% - 35px);
+    gap: 7px;
+  }
+
+  .draw-pile,
+  .discard-card {
+    width: clamp(34px, 11vw, 45px);
+    height: clamp(51px, 16vw, 65px);
+    border-width: 2px;
+    border-radius: 6px;
+  }
+
+  .draw-card-logo {
+    font-size: 10px;
+  }
+
+  .draw-card-count {
+    font-size: 7px;
+  }
+
+  .discard-card strong {
+    font-size: 20px;
+  }
+
+  .discard-card-corner {
+    font-size: 7px;
+  }
+
+  .discard-card-bottom {
+    font-size: 5px;
+  }
+
+  .table-center-mark span {
+    font-size: 30px;
+  }
+
+  .table-center-mark small {
+    font-size: 4px;
+  }
+
+  .pile-label,
+  .pile-hint {
+    font-size: 5px;
+  }
+
+  /* Player hand */
+  .player-hand-section {
+    margin-top: 5px;
+    padding-top: 7px;
+  }
+
+  .hand-heading {
+    gap: 5px;
+  }
+
+  .hand-heading h2 {
+    margin: 3px 0;
+    font-size: 16px;
+  }
+
+  .hand-heading h2 span {
+    font-size: 8px;
+  }
+
+  .hand-actions {
+    gap: 4px;
+  }
+
+  .uno-call-button,
+  .draw-small-button {
+    min-height: 29px;
+    padding: 5px 7px;
+    font-size: 7px;
+  }
+
+  .hand-cards {
+    min-height: 105px;
+    height: 112px;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 8px 3px 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .hand-card {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 81px;
+    border-width: 2px;
+    border-radius: 7px;
+  }
+
+  .hand-card strong {
+    font-size: 23px;
+  }
+
+  .hand-card-corner {
+    top: 3px;
+    left: 4px;
+    font-size: 7px;
+  }
+
+  .hand-card-bottom {
+    right: 4px;
+    bottom: 4px;
+    font-size: 5px;
+  }
+
+  .hand-wait-note {
+    font-size: 9px;
+  }
+
+  .leave-game-button {
+    min-height: 32px;
+    margin: 5px auto;
+    padding: 5px 12px;
+    font-size: 9px;
+  }
+
+  /* Popups */
+  .wild-color-picker,
+  .wild-draw-four-overlay {
+    position: fixed;
+    width: calc(100% - 30px);
+    max-width: 320px;
+    padding: 14px;
+  }
+
+  .winner-panel {
+    margin: 8px auto;
+    padding: 15px;
+  }
+
+  footer {
+    display: none;
+  }
+}
+
+/* Extra compact phones */
+@media (max-width: 380px) {
+  .table-seating-area {
+    height: 235px;
+    min-height: 235px;
+  }
+
+  .table-seat {
+    width: 75px;
+    min-height: 62px;
+  }
+
+  .uno-table {
+    width: 58%;
+    height: 145px;
+  }
+
+  .hand-card {
+    flex-basis: 49px;
+    width: 49px;
+    height: 74px;
+  }
+
+  .hand-cards {
+    height: 103px;
+    min-height: 98px;
+  }
+}
