@@ -2033,3 +2033,305 @@ footer {
     min-height: 98px;
   }
 }
+
+/* =========================================
+   UNOVERSE - MOBILE LANDSCAPE MODE
+   ========================================= */
+
+@media screen and (max-width: 900px) and (orientation: landscape) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  /* Hide unnecessary home decoration */
+  .navbar {
+    height: 42px;
+    width: calc(100% - 24px);
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
+  }
+
+  /* Main arena */
+  .live-game-section {
+    width: 100%;
+    margin: 0;
+    padding: 3px 10px;
+  }
+
+  .arena-heading {
+    margin-bottom: 5px;
+  }
+
+  .arena-heading h2 {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .arena-subtitle {
+    font-size: 8px;
+    margin-top: 2px;
+  }
+
+  .turn-pill {
+    padding: 5px 9px;
+    font-size: 7px;
+  }
+
+  .arena-panel {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+
+  .arena-statusbar {
+    padding: 0 4px 5px;
+  }
+
+  .turn-copy {
+    gap: 2px;
+  }
+
+  .turn-copy strong {
+    font-size: 9px;
+  }
+
+  .active-color-label {
+    font-size: 6px;
+  }
+
+  .active-color-value {
+    font-size: 8px;
+  }
+
+  /* Table and player positions */
+  .table-seating-area {
+    width: 100%;
+    height: clamp(175px, 39svh, 270px);
+    min-height: 175px;
+    margin: 2px auto;
+    overflow: hidden;
+  }
+
+  .table-seat {
+    width: clamp(75px, 13vw, 105px);
+    min-height: 58px;
+    padding: 4px;
+    border-radius: 7px;
+  }
+
+  .opponent-card-top {
+    min-height: 15px;
+    gap: 3px;
+  }
+
+  .opponent-avatar {
+    width: 16px;
+    height: 16px;
+    font-size: 7px;
+  }
+
+  .seat-number,
+  .playing-indicator {
+    font-size: 6px;
+  }
+
+  .opponent-name {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .mini-player-hand {
+    height: 13px;
+    margin-top: 2px;
+  }
+
+  .mini-uno-card {
+    width: 11px;
+    height: 13px;
+  }
+
+  .opponent-card-bottom {
+    margin-top: 2px;
+    font-size: 6px;
+  }
+
+  .catch-uno-button {
+    margin-top: 2px;
+    padding: 3px;
+    font-size: 6px;
+  }
+
+  /* Center UNO table */
+  .uno-table {
+    width: min(43%, 420px);
+    min-width: 0;
+    height: clamp(125px, 28svh, 180px);
+    padding: 6px;
+  }
+
+  .table-topline,
+  .table-bottomline {
+    font-size: 5px;
+  }
+
+  .table-play-area {
+    height: calc(100% - 28px);
+    gap: 12px;
+  }
+
+  .draw-pile,
+  .discard-card {
+    width: 38px;
+    height: 55px;
+    border-width: 2px;
+    border-radius: 5px;
+  }
+
+  .draw-card-logo {
+    font-size: 9px;
+  }
+
+  .discard-card strong {
+    font-size: 18px;
+  }
+
+  .table-center-mark span {
+    font-size: 27px;
+  }
+
+  .table-center-mark small,
+  .pile-label,
+  .pile-hint {
+    font-size: 5px;
+  }
+
+  /* Player hand */
+  .player-hand-section {
+    margin-top: 3px;
+    padding-top: 5px;
+  }
+
+  .hand-heading {
+    gap: 5px;
+  }
+
+  .hand-heading h2 {
+    margin: 2px 0;
+    font-size: 14px;
+  }
+
+  .hand-heading h2 span {
+    font-size: 7px;
+  }
+
+  .uno-call-button,
+  .draw-small-button {
+    min-height: 25px;
+    padding: 4px 8px;
+    font-size: 7px;
+  }
+
+  .hand-cards {
+    min-height: 85px;
+    height: 90px;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+    overflow-x: auto;
+  }
+
+  .hand-card {
+    flex: 0 0 47px;
+    width: 47px;
+    height: 70px;
+    border-width: 2px;
+    border-radius: 6px;
+  }
+
+  .hand-card strong {
+    font-size: 21px;
+  }
+
+  .hand-card-corner {
+    top: 3px;
+    left: 4px;
+    font-size: 7px;
+  }
+
+  .hand-card-bottom {
+    font-size: 5px;
+  }
+
+  .leave-game-button {
+    min-height: 27px;
+    margin: 3px auto;
+    padding: 4px 10px;
+    font-size: 8px;
+  }
+
+  footer {
+    display: none;
+  }
+
+  /* Popups stay centered */
+  .wild-color-picker,
+  .wild-draw-four-overlay {
+    position: fixed;
+    width: min(90%, 330px);
+    max-height: 90svh;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .winner-panel {
+    max-width: 380px;
+    margin: 5px auto;
+    padding: 12px;
+    gap: 6px;
+  }
+}
+
+/* Very short landscape screens */
+@media screen and (max-height: 430px) and (orientation: landscape) {
+  .table-seating-area {
+    height: 165px;
+    min-height: 165px;
+  }
+
+  .uno-table {
+    height: 120px;
+  }
+
+  .hand-cards {
+    height: 78px;
+    min-height: 75px;
+  }
+
+  .hand-card {
+    height: 62px;
+  }
+}
+
