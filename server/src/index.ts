@@ -209,14 +209,13 @@ function emitGameState(room: GameRoom): void {
   }
 
   // Game finished
-  if (room.game.winnerId) {
-    io.to(room.code).emit("game-ended", {
-      winnerId: room.game.winnerId,
-      message: "Game over!"
-    });
-  }
+ if (room.game.winnerId) {
+  io.to(room.code).emit("game-ended", {
+    winnerId: room.game.winnerId,
+    rankings: room.game.rankings,
+    message: "Game over!"
+  });
 }
-
 // =====================================
 // REMOVE PLAYER
 // =====================================
@@ -882,29 +881,31 @@ const room = rooms.get(code);
         player.id,
         choice as FinishChoice
       );
+if (choice === "go-back") {
+  socket.leave(room.code);
 
-      if (choice === "go-back") {
-        socket.leave(room.code);
+  // Preserve the player in the room roster
+  // so their name appears in final results.
+  player.socketId = null;
+  player.disconnectedAt = null;
 
-        room.players = room.players.filter(
-          item => item.id !== player.id
-        );
+  if (room.hostId === player.id) {
+    const nextHost = room.players.find(
+      item =>
+        item.id !== player.id &&
+        item.socketId !== null
+    );
 
-        if (
-          room.hostId === player.id &&
-          room.players.length > 0
-        ) {
-          const connectedPlayer = room.players.find(
-            item => item.socketId !== null
-          );
+    if (nextHost) {
+      room.hostId = nextHost.id;
+    }
+  }
 
-          room.hostId =
-            connectedPlayer?.id ?? room.players[0].id;
-        }
+  socket.emit("finish-option-selected", {
+    choice: "go-back"
+  });
 
-        socket.emit("finish-option-selected", {
-          choice: "go-back"
-        });
+      
       } else {
         socket.emit("finish-option-selected", {
           choice: "spectate"
@@ -972,4 +973,4 @@ async function startServer() {
   }
 }
 
-void startServer();
+void startServer();}

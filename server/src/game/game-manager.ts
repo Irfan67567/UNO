@@ -22,16 +22,16 @@ export interface WildDrawFourChallenge {
 export type FinishChoice = "go-back" | "spectate";
 
 export interface GameState {
-  // Currently active players.
   players: PlayerHand[];
 
-  // Players who finished and chose Go Back.
   finishedPlayers: string[];
   finishedHands: PlayerHand[];
 
-  // Players who chose permanent spectating.
   spectators: string[];
   spectatorHands: PlayerHand[];
+
+  // Players are recorded in the order they finish.
+  rankings: string[];
 
   drawPile: Card[];
   discardPile: Card[];
@@ -40,12 +40,11 @@ export interface GameState {
   direction: 1 | -1;
   currentColor: CardColor;
 
+  // First-place player ID, assigned when game ends.
   winnerId: string | null;
 
   pendingChallenge: WildDrawFourChallenge | null;
   pendingUnoCatch: string | null;
-
-  // Player who finished and must choose an option.
   pendingFinishPlayerId: string | null;
 
   lastAction: string;
@@ -91,6 +90,8 @@ export function startGame(playerIds: string[]): GameState {
 
     spectators: [],
     spectatorHands: [],
+
+    rankings: [],
 
     drawPile: deck,
     discardPile: [startingCard],
@@ -140,6 +141,8 @@ export function getPublicGameState(game: GameState) {
     finishedPlayers: game.finishedPlayers,
     spectators: game.spectators,
 
+    rankings: game.rankings,
+
     winnerId: game.winnerId,
     pendingChallenge: game.pendingChallenge,
     pendingUnoCatch: game.pendingUnoCatch,
@@ -167,9 +170,6 @@ export function getPlayerHand(
 // =====================================
 // SPECTATOR GAME STATE
 // =====================================
-
-// This function contains all players' cards.
-// Only send its result to authorized spectators.
 
 export function getSpectatorGameState(game: GameState) {
   return {
@@ -221,14 +221,12 @@ export function chooseFinishOption(
     game.finishedPlayers.push(playerId);
     game.finishedHands.push(player);
 
-    game.lastAction =
-      `${playerId} finished and left the game`;
+    game.lastAction = `${playerId} finished and left the game`;
   } else {
     game.spectators.push(playerId);
     game.spectatorHands.push(player);
 
-    game.lastAction =
-      `${playerId} is now spectating`;
+    game.lastAction = `${playerId} is now spectating`;
   }
 
   game.pendingFinishPlayerId = null;
@@ -237,7 +235,7 @@ export function chooseFinishOption(
     game.pendingUnoCatch = null;
   }
 
-  // Adjust current turn after removing the player.
+  // Adjust current turn.
   if (game.players.length > 0) {
     if (wasCurrentPlayer) {
       if (game.direction === 1) {
@@ -253,12 +251,22 @@ export function chooseFinishOption(
     }
   }
 
-  // The last active player becomes the winner.
+  // =====================================
+  // LAST REMAINING PLAYER = LOSER
+  // =====================================
+
   if (game.players.length === 1) {
-    game.winnerId = game.players[0].playerId;
+    const lastPlayerId = game.players[0].playerId;
+
+    if (!game.rankings.includes(lastPlayerId)) {
+      game.rankings.push(lastPlayerId);
+    }
+
+    // First player in rankings is the winner.
+    game.winnerId = game.rankings[0] ?? null;
 
     game.lastAction =
-      `${game.winnerId} is the final winner!`;
+      "Game over! Final player is the loser.";
   }
 
   return true;
@@ -276,7 +284,6 @@ export function removePlayerFromGame(
     player => player.playerId === playerId
   );
 
-  // Also allow removing a finished or spectator player.
   if (removedIndex === -1) {
     const finishedIndex = game.finishedHands.findIndex(
       player => player.playerId === playerId
@@ -335,10 +342,9 @@ export function removePlayerFromGame(
   }
 
   if (game.players.length === 1) {
-    game.winnerId = game.players[0].playerId;
-
-    game.lastAction =
-      "Other player disconnected";
+    // A disconnected player is not automatically ranked
+    // as a normal finisher.
+    game.lastAction = "Other player disconnected";
     return;
   }
 

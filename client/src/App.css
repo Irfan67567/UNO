@@ -2335,3 +2335,352 @@ footer {
   }
 }
 
+
+/* =====================================
+   FINAL RESULTS LEADERBOARD
+===================================== */
+
+.results-panel {
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.results-table {
+  width: 100%;
+  margin: 25px 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.results-table-heading,
+.results-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 12px;
+  text-align: center;
+}
+
+.results-table-heading {
+  color: #a5a1b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.results-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8f7ff;
+  font-size: 13px;
+}
+
+.results-row strong {
+  color: #d8d5e8;
+}
+
+.result-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #aaa5bd;
+}
+
+.first-place-row {
+  background: rgba(250, 204, 21, 0.09);
+}
+
+.first-place-row .result-label {
+  color: #facc15;
+}
+
+.loser-row {
+  background: rgba(239, 68, 68, 0.10);
+}
+
+.loser-row strong,
+.loser-row .result-label {
+  color: #ff6464;
+}
+
+@media (max-width: 500px) {
+  .results-table-heading,
+  .results-row {
+    grid-template-columns: 0.8fr 1.3fr 0.9fr;
+    gap: 5px;
+    padding: 13px 6px;
+    font-size: 11px;
+  }
+
+  .results-table-heading {
+    font-size: 9px;
+  }
+
+  .result-label {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   UNOVERSE - MOBILE APP VIEWPORT FIX
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #root,
+  .app {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Fixed compact navigation */
+  .navbar {
+    flex: 0 0 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  /* Compact home hero */
+  .hero {
+    flex: 0 0 auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 15px 4px 10px;
+  }
+
+  .hero h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(35px, 9vw, 48px);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    max-width: 390px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .hero-stats {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .card-art {
+    display: none;
+  }
+
+  /* Home and lobby use remaining screen space */
+  .game-section {
+    flex: 1 1 0;
+    min-height: 0;
+    width: calc(100% - 24px);
+    margin: 5px auto 0;
+    padding-bottom: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .game-section::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .game-panel {
+    padding: 13px;
+    border-radius: 13px;
+  }
+
+  .form-content {
+    margin-top: 12px;
+  }
+
+  .form-content label {
+    margin: 12px 0 6px;
+    font-size: 9px;
+  }
+
+  .form-content input {
+    height: 43px;
+    font-size: 13px;
+  }
+
+  .play-button {
+    min-height: 44px;
+    margin-top: 15px;
+  }
+
+  .form-note {
+    margin-top: 11px;
+  }
+
+  /* Lobby compact layout */
+  .room-code-panel {
+    margin-bottom: 13px;
+    padding: 13px;
+  }
+
+  .room-code-panel h1 {
+    margin: 8px 0 10px;
+    font-size: 27px;
+    letter-spacing: 5px;
+  }
+
+  .lobby-heading {
+    margin-bottom: 10px;
+  }
+
+  .lobby-grid {
+    gap: 8px;
+  }
+
+  .lobby-player {
+    min-height: 83px;
+    padding: 9px;
+  }
+
+  .lobby-player-top {
+    margin-bottom: 7px;
+  }
+
+  .empty-player {
+    min-height: 55px;
+  }
+
+  .leave-room-button {
+    margin-top: 10px;
+  }
+
+  /* Live game fills the available viewport */
+  .live-game-section {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .live-game-section::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Avoid page-level footer taking space */
+  footer {
+    display: none;
+  }
+}
+
+/* Extra-small phones */
+@media screen and (max-width: 380px) {
+  .hero {
+    padding-top: 10px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero-description {
+    font-size: 10px;
+  }
+
+  .game-panel {
+    padding: 10px;
+  }
+
+  .form-content input {
+    height: 40px;
+  }
+
+  .play-button {
+    min-height: 41px;
+  }
+}
+/* FIX: CENTER THE WILD DRAW FOUR POPUP */
+.wild-draw-four-overlay {
+  position: fixed !important;
+
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  transform: translate(-50%, -50%) !important;
+
+  z-index: 99999 !important;
+
+  width: min(90vw, 370px) !important;
+  max-height: 85dvh;
+  overflow-y: auto;
+
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Keep both challenge buttons visible */
+.wild-draw-four-overlay .challenge-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.wild-draw-four-overlay .challenge-actions button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Small phones */
+@media screen and (max-width: 380px) {
+  .wild-draw-four-overlay {
+    width: calc(100vw - 24px) !important;
+    padding: 14px !important;
+  }
+
+  .wild-draw-four-overlay .challenge-actions {
+    flex-direction: column;
+  }
+}
+
+/* Mobile landscape */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  .wild-draw-four-overlay {
+    width: min(90vw, 350px) !important;
+    max-height: 90dvh;
+    padding: 12px !important;
+  }
+}

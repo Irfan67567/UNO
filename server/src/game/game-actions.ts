@@ -29,6 +29,18 @@ function advanceTurn(game: GameState, steps = 1): void {
     game.currentPlayerIndex = nextIndex(game, steps);
   }
 }
+// =====================================
+// RECORD PLAYER FINISH POSITION
+// =====================================
+
+function recordFinisher(
+  game: GameState,
+  playerId: string
+): void {
+  if (!game.rankings.includes(playerId)) {
+    game.rankings.push(playerId);
+  }
+}
 
 // =====================================
 // FINISH PENDING UNO CATCH
@@ -41,6 +53,9 @@ function finishPendingUnoCatch(game: GameState): boolean {
 
   game.pendingUnoCatch = null;
   game.pendingFinishPlayerId = offenderId;
+
+  // The catch window expired without a successful catch.
+  recordFinisher(game, offenderId);
 
   game.lastAction =
     `${offenderId} finished. Choose Go Back or Spectate.`;
@@ -192,12 +207,15 @@ export function playCard(
       return true;
     }
 
-    game.pendingFinishPlayerId = playerId;
+   game.pendingFinishPlayerId = playerId;
 
-    game.lastAction =
-      `${playerId} finished. Choose Go Back or Spectate.`;
+// Record the official finishing position.
+recordFinisher(game, playerId);
 
-    return true;
+game.lastAction =
+  `${playerId} finished. Choose Go Back or Spectate.`;
+
+return true;
   }
 
   // =====================================

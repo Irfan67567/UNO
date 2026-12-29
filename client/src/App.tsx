@@ -55,6 +55,7 @@ type PublicGameState = {
     cardCount: number;
     unoCalled: boolean;
   }[];
+  rankings: string[];
   winnerId: string | null;
   pendingChallenge: {
     offenderId: string;
@@ -1263,29 +1264,79 @@ function App() {
 
           {/* WINNER */}
 
-          {gameState.winnerId && (
-            <div className="winner-panel">
-              <Trophy size={38} color="#facc15" />
-              <span className="section-label">THE CHAMPION</span>
-              <h2>GAME OVER</h2>
-              <p>
-                {playerNameFor(gameState.winnerId)}
-                {" "}is the UNO champion!
-              </p>
-              <button className="play-button" onClick={handleLeaveRoom}>
-                <RotateCcw size={17} />
-                BACK TO HOME
-              </button>
-            </div>
-          )}
+{/* FINAL RESULTS LEADERBOARD */}
 
-          <button className="leave-game-button" onClick={handleLeaveRoom}>
-            <LogOut size={17} />
-            Leave Game
-          </button>
+{gameState.winnerId && (
+  <div className="winner-panel results-panel">
+    <Trophy size={42} color="#facc15" />
 
-        </section>
+    <span className="section-label">UNOVERSE FINAL RESULTS</span>
+
+    <h2>GAME OVER</h2>
+
+    <p>
+      {playerNameFor(gameState.winnerId)} is the UNO champion!
+    </p>
+
+    <div className="results-table">
+      <div className="results-table-heading">
+        <span>POSITION</span>
+        <span>PLAYER</span>
+        <span>RESULT</span>
+      </div>
+
+      {gameState.rankings.map((playerId, index) => {
+        const lastPlace =
+          index === gameState.rankings.length - 1;
+
+        const position = index + 1;
+
+        const result = lastPlace
+          ? "LOSER"
+          : position === 1
+            ? "WINNER"
+            : `${position}${position === 2 ? "ND" : position === 3 ? "RD" : "TH"} PLACE`;
+
+        return (
+          <div
+            key={playerId}
+            className={`results-row ${
+              lastPlace ? "loser-row" : index === 0 ? "first-place-row" : ""
+            }`}
+          >
+            <strong>
+              {position === 1
+                ? "🥇 1ST"
+                : position === 2
+                  ? "🥈 2ND"
+                  : position === 3
+                    ? "🥉 3RD"
+                    : `${position}TH`}
+            </strong>
+
+            <span>
+              {playerNameFor(playerId)}
+              {playerId === myPlayerId ? " (You)" : ""}
+            </span>
+
+            <span className="result-label">
+              {result}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+
+    <button className="play-button" onClick={handleLeaveRoom}>
+      <RotateCcw size={17} />
+      BACK TO HOME
+    </button>
+  </div>
+)}
+
+                 </section>
       )}
+         
 
       <footer>
         <span>© 2026 UNOVERSE</span>

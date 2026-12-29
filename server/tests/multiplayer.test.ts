@@ -129,7 +129,7 @@ before(async () => {
         ...process.env,
         PORT: String(PORT)
       },
-      stdio: "ignore"
+      stdio: "inherit"
     }
   );
 
