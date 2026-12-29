@@ -5,7 +5,10 @@ import {
   type CardColor
 } from "./deck.js";
 
-import type { GameState } from "./game-manager.js";
+import {
+  finishPlayer,
+  type GameState
+} from "./game-manager.js";
 
 const COLORS: CardColor[] = ["red", "blue", "green", "yellow"];
 
@@ -33,35 +36,26 @@ function advanceTurn(game: GameState, steps = 1): void {
 // RECORD PLAYER FINISH POSITION
 // =====================================
 
-function recordFinisher(
-  game: GameState,
-  playerId: string
-): void {
-  if (!game.rankings.includes(playerId)) {
-    game.rankings.push(playerId);
-  }
-}
-
+ 
 // =====================================
 // FINISH PENDING UNO CATCH
 // =====================================
 
-function finishPendingUnoCatch(game: GameState): boolean {
-  if (!game.pendingUnoCatch) return false;
+
+function finishPendingUnoCatch(game: GameState): void {
+  if (!game.pendingUnoCatch) return;
 
   const offenderId = game.pendingUnoCatch;
 
   game.pendingUnoCatch = null;
-  game.pendingFinishPlayerId = offenderId;
 
-  // The catch window expired without a successful catch.
-  recordFinisher(game, offenderId);
+  finishPlayer(game, offenderId);
 
-  game.lastAction =
-    `${offenderId} finished. Choose Go Back or Spectate.`;
-
-  return true;
+  if (!game.winnerId) {
+    game.lastAction = `${offenderId} finished their cards.`;
+  }
 }
+
 
 // =====================================
 // CARD VALIDATION
@@ -103,7 +97,7 @@ export function drawCard(
   game: GameState,
   playerId: string
 ): Card | null {
-  if (finishPendingUnoCatch(game)) return null;
+   finishPendingUnoCatch(game);
 
   if (
     game.winnerId ||
@@ -141,7 +135,7 @@ export function playCard(
   cardId: string,
   chosenColor?: CardColor
 ): boolean {
-  if (finishPendingUnoCatch(game)) return false;
+  finishPendingUnoCatch(game);
 
   if (
     game.winnerId ||
@@ -194,29 +188,26 @@ export function playCard(
   // PLAYER FINISHED
   // =====================================
 
-  if (player.cards.length === 0) {
-    player.unoCalled = false;
+if (player.cards.length === 0) {
+  player.unoCalled = false;
 
-    if (!hadCalledUno) {
-      game.pendingUnoCatch = playerId;
-      advanceTurn(game);
+  if (!hadCalledUno) {
+    game.pendingUnoCatch = playerId;
+    advanceTurn(game);
 
-      game.lastAction =
-        `${playerId} played their last card without calling UNO. Catch them!`;
+    game.lastAction =
+      `${playerId} played their last card without calling UNO. Catch them!`;
 
-      return true;
-    }
-
-   game.pendingFinishPlayerId = playerId;
-
-// Record the official finishing position.
-recordFinisher(game, playerId);
-
-game.lastAction =
-  `${playerId} finished. Choose Go Back or Spectate.`;
-
-return true;
+    return true;
   }
+
+  finishPlayer(game, playerId);
+
+  return true;
+}
+
+
+   
 
   // =====================================
   // NORMAL CARD PLAY

@@ -186,48 +186,35 @@ export function getSpectatorGameState(game: GameState) {
     }))
   };
 }
-
 // =====================================
-// FINISH PLAYER CHOICE
+// AUTOMATIC PLAYER FINISH
 // =====================================
 
-export function chooseFinishOption(
+export function finishPlayer(
   game: GameState,
-  playerId: string,
-  choice: FinishChoice
+  playerId: string
 ): boolean {
-  if (game.winnerId) return false;
-
-  if (choice !== "go-back" && choice !== "spectate") {
-    return false;
-  }
-
-  if (game.pendingFinishPlayerId !== playerId) {
-    return false;
-  }
-
   const playerIndex = game.players.findIndex(
     player => player.playerId === playerId
   );
 
   if (playerIndex === -1) return false;
 
-  const currentIndex = game.currentPlayerIndex;
-  const wasCurrentPlayer = playerIndex === currentIndex;
+  const previousCurrentIndex = game.currentPlayerIndex;
+  const wasCurrentPlayer = playerIndex === previousCurrentIndex;
 
   const [player] = game.players.splice(playerIndex, 1);
 
-  if (choice === "go-back") {
-    game.finishedPlayers.push(playerId);
-    game.finishedHands.push(player);
-
-    game.lastAction = `${playerId} finished and left the game`;
-  } else {
-    game.spectators.push(playerId);
-    game.spectatorHands.push(player);
-
-    game.lastAction = `${playerId} is now spectating`;
+  // Preserve actual finishing order.
+  if (!game.rankings.includes(playerId)) {
+    game.rankings.push(playerId);
   }
+
+  if (!game.finishedPlayers.includes(playerId)) {
+    game.finishedPlayers.push(playerId);
+  }
+
+  game.finishedHands.push(player);
 
   game.pendingFinishPlayerId = null;
 
@@ -235,26 +222,7 @@ export function chooseFinishOption(
     game.pendingUnoCatch = null;
   }
 
-  // Adjust current turn.
-  if (game.players.length > 0) {
-    if (wasCurrentPlayer) {
-      if (game.direction === 1) {
-        game.currentPlayerIndex =
-          playerIndex % game.players.length;
-      } else {
-        game.currentPlayerIndex =
-          (playerIndex - 1 + game.players.length) %
-          game.players.length;
-      }
-    } else if (playerIndex < currentIndex) {
-      game.currentPlayerIndex--;
-    }
-  }
-
-  // =====================================
-  // LAST REMAINING PLAYER = LOSER
-  // =====================================
-
+  // Last remaining player is the loser.
   if (game.players.length === 1) {
     const lastPlayerId = game.players[0].playerId;
 
@@ -262,16 +230,67 @@ export function chooseFinishOption(
       game.rankings.push(lastPlayerId);
     }
 
-    // First player in rankings is the winner.
+    game.currentPlayerIndex = 0;
     game.winnerId = game.rankings[0] ?? null;
 
-    game.lastAction =
-      "Game over! Final player is the loser.";
+    game.lastAction = "Game over! Final player is the loser.";
+
+    return true;
+  }
+
+  // Adjust the next player's turn.
+  if (playerIndex < previousCurrentIndex) {
+    game.currentPlayerIndex--;
+  } else if (wasCurrentPlayer) {
+    game.currentPlayerIndex =
+      game.direction === 1
+        ? playerIndex % game.players.length
+        : (playerIndex - 1 + game.players.length) %
+          game.players.length;
+  }
+
+  game.lastAction = `${playerId} finished their cards.`;
+
+  return true;
+}
+// =====================================
+// FINISH PLAYER CHOICE
+// GO BACK / SPECTATE
+// =====================================
+
+export function chooseFinishOption(
+  game: GameState,
+  playerId: string,
+  choice: FinishChoice
+): boolean {
+  if (choice !== "go-back" && choice !== "spectate") {
+    return false;
+  }
+
+  if (!game.finishedPlayers.includes(playerId)) {
+    return false;
+  }
+
+  const handIndex = game.finishedHands.findIndex(
+    player => player.playerId === playerId
+  );
+
+  if (handIndex === -1) return false;
+
+  if (choice === "spectate") {
+    const [player] = game.finishedHands.splice(handIndex, 1);
+
+    game.spectators.push(playerId);
+    game.spectatorHands.push(player);
+
+    game.lastAction = `${playerId} is now spectating`;
+  } else {
+    game.lastAction = `${playerId} returned to the home screen`;
   }
 
   return true;
 }
-
+ 
 // =====================================
 // REMOVE DISCONNECTED PLAYER
 // =====================================

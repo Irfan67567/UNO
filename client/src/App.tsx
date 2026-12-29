@@ -56,6 +56,8 @@ type PublicGameState = {
     unoCalled: boolean;
   }[];
   rankings: string[];
+  finishedPlayers: string[];
+spectators: string[];
   winnerId: string | null;
   pendingChallenge: {
     offenderId: string;
@@ -168,6 +170,11 @@ function App() {
   // SOCKET CONNECTION
   // =========================================
 
+   
+  // =========================================
+  // SOCKET CONNECTION
+  // =========================================
+
   useEffect(() => {
     const handleConnect = () => {
       setServerConnected(true);
@@ -230,6 +237,23 @@ function App() {
       setGameMessage(data.message || "Game over!");
     };
 
+    const handleFinishOptionSelected = (data: {
+      choice: "go-back" | "spectate";
+    }) => {
+      if (data.choice === "go-back") {
+        setCreatedRoom(null);
+        setRoomData(null);
+        setMyPlayerId("");
+        setMyCards([]);
+        setGameState(null);
+        setPendingWildCard(null);
+        setPendingWildOrigin(null);
+        setCardFlight(null);
+        setGameMessage("");
+        setMessage("");
+      }
+    };
+
     socket.on("connect", handleConnect);
     socket.on("disconnect", handleDisconnect);
     socket.on("room-updated", handleRoomUpdate);
@@ -239,6 +263,7 @@ function App() {
     socket.on("hand-updated", handleHandUpdated);
     socket.on("card-drawn", handleCardDrawn);
     socket.on("game-ended", handleGameEnded);
+    socket.on("finish-option-selected", handleFinishOptionSelected);
 
     socket.connect();
 
@@ -252,6 +277,7 @@ function App() {
       socket.off("hand-updated", handleHandUpdated);
       socket.off("card-drawn", handleCardDrawn);
       socket.off("game-ended", handleGameEnded);
+      socket.off("finish-option-selected", handleFinishOptionSelected);
 
       socket.disconnect();
 
@@ -1223,7 +1249,9 @@ function App() {
 
           {/* FINISH CHOICE */}
 
-          {gameState.pendingFinishPlayerId === myPlayerId && (
+          gameState.finishedPlayers.includes(myPlayerId) &&
+!gameState.spectators.includes(myPlayerId) &&
+!gameState.winnerId && (
             <div className="winner-panel">
               <Trophy size={38} color="#facc15" />
               <span className="section-label">ROUND FINISHED</span>
@@ -1252,7 +1280,7 @@ function App() {
                 SPECTATE
               </button>
             </div>
-          )}
+          )
 
           {/* GAME FEEDBACK */}
 

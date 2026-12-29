@@ -173,7 +173,7 @@ function emitRoomUpdate(room: GameRoom): void {
 // =====================================
 // GAME STATE UPDATE
 // =====================================
-
+ 
 function emitGameState(room: GameRoom): void {
   if (!room.game) return;
 
@@ -183,7 +183,10 @@ function emitGameState(room: GameRoom): void {
     getPublicGameState(room.game)
   );
 
-  // Send private cards only to active players
+  // Send private cards to active players.
+  // Finished players receive an empty hand but retain
+  // their personal winner board.
+
   for (const player of room.players) {
     if (!player.socketId) continue;
 
@@ -191,31 +194,14 @@ function emitGameState(room: GameRoom): void {
       io.to(player.socketId).emit("hand-updated", {
         cards: getPlayerHand(room.game, player.id)
       });
+    } else if (room.game.finishedPlayers.includes(player.id)) {
+      io.to(player.socketId).emit("hand-updated", {
+        cards: []
+      });
     }
   }
-
-  // Send all actual cards only to authorized spectators
-  for (const spectatorId of room.game.spectators) {
-    const spectator = room.players.find(
-      player => player.id === spectatorId
-    );
-
-    if (!spectator?.socketId) continue;
-
-    io.to(spectator.socketId).emit(
-      "spectator-game-state",
-      getSpectatorGameState(room.game)
-    );
-  }
-
-  // Game finished
- if (room.game.winnerId) {
-  io.to(room.code).emit("game-ended", {
-    winnerId: room.game.winnerId,
-    rankings: room.game.rankings,
-    message: "Game over!"
-  });
 }
+
 // =====================================
 // REMOVE PLAYER
 // =====================================
@@ -867,20 +853,25 @@ const room = rooms.get(code);
         return;
       }
 
-      if (
-        room.game.pendingFinishPlayerId !== player.id
-      ) {
-        socket.emit("room-error", {
-          message: "You do not have a pending finish choice."
-        });
-        return;
-      }
+   if (!room.game.finishedPlayers.includes(player.id)) {
+  socket.emit("room-error", {
+    message: "You have not finished the game."
+  });
+  return;
+}
 
-      chooseFinishOption(
-        room.game,
-        player.id,
-        choice as FinishChoice
-      );
+   const success = chooseFinishOption(
+  room.game,
+  player.id,
+  choice as FinishChoice
+);
+
+if (!success) {
+  socket.emit("room-error", {
+    message: "Unable to process finish option."
+  });
+  return;
+}
 if (choice === "go-back") {
   socket.leave(room.code);
 
@@ -973,4 +964,4 @@ async function startServer() {
   }
 }
 
-void startServer();}
+void startServer();
