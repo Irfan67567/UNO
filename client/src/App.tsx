@@ -1247,41 +1247,15 @@ function App() {
 
           </div>
 
-          {/* FINISH CHOICE */}
+        {/* FINISH CHOICE */}
 
-          gameState.finishedPlayers.includes(myPlayerId) &&
-!gameState.spectators.includes(myPlayerId) &&
-!gameState.winnerId && (
-            <div className="winner-panel">
-              <Trophy size={38} color="#facc15" />
-              <span className="section-label">ROUND FINISHED</span>
-              <h2>You finished your cards!</h2>
-              <p>Choose what you want to do next.</p>
-
-              <button
-                className="play-button"
-                onClick={() =>
-                  socket.emit("choose-finish-option", {
-                    choice: "go-back"
-                  })
-                }
-              >
-                GO BACK
-              </button>
-
-              <button
-                className="mode-button"
-                onClick={() =>
-                  socket.emit("choose-finish-option", {
-                    choice: "spectate"
-                  })
-                }
-              >
-                SPECTATE
-              </button>
-            </div>
-          )
-
+{gameState.finishedPlayers.includes(myPlayerId) &&
+  !gameState.spectators.includes(myPlayerId) &&
+  !gameState.winnerId && (
+    <div className="winner-panel">
+      {/* Keep your existing ROUND FINISHED panel content here */}
+    </div>
+  )}
           {/* GAME FEEDBACK */}
 
           {(gameMessage || gameState.lastAction) && (
