@@ -866,3 +866,108 @@
     font-size: 22px;
   }
 }
+
+/* =========================================
+   SIGNUP PAGE - MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 760px) {
+
+  /* Signup card spacing */
+  .auth-card:has(#confirmPassword) {
+    padding: 20px 18px;
+    margin-top: 0;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-card-top {
+    margin-bottom: 12px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-symbol {
+    width: 38px;
+    height: 38px;
+  }
+
+  .auth-card:has(#confirmPassword) h2 {
+    font-size: 24px;
+    margin: 12px 0 5px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-subtitle {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* Login / Signup tabs */
+  .auth-card:has(#confirmPassword) .auth-tabs {
+    margin: 15px 0 17px;
+  }
+
+  /* Form labels */
+  .auth-card:has(#confirmPassword) .auth-form > label {
+    display: block;
+    margin: 10px 0 6px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  /* Input fields */
+  .auth-card:has(#confirmPassword) .auth-input-wrap {
+    min-height: 43px;
+    height: 43px;
+    padding: 0 12px;
+    gap: 9px;
+    border-radius: 10px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-input-wrap input {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-input-wrap svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .auth-card:has(#confirmPassword) .username-prefix {
+    font-size: 13px;
+  }
+
+  /* Submit button */
+  .auth-card:has(#confirmPassword) .auth-submit {
+    min-height: 45px;
+    margin-top: 17px;
+    font-size: 11px;
+  }
+
+  /* Bottom links */
+  .auth-card:has(#confirmPassword) .auth-switch {
+    margin-top: 15px;
+    font-size: 10px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-secure-note {
+    margin-top: 15px;
+    padding-top: 12px;
+    font-size: 8px;
+  }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 420px) {
+
+  .auth-card:has(#confirmPassword) {
+    padding: 18px 15px;
+  }
+
+  .auth-card:has(#confirmPassword) h2 {
+    font-size: 22px;
+  }
+
+  .auth-card:has(#confirmPassword) .auth-input-wrap {
+    height: 41px;
+    min-height: 41px;
+  }
+}
