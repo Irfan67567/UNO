@@ -738,3 +738,42 @@
     margin-top: -8px !important;
   }
 }
+
+/* Center the complete authentication card on mobile */
+@media (max-width: 760px) {
+  .auth-layout {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    box-sizing: border-box;
+  }
+
+  .auth-card {
+    width: calc(100% - 12px) !important;
+    max-width: 440px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .auth-card * {
+    box-sizing: border-box;
+  }
+
+  .auth-card .auth-input-wrap,
+  .auth-card .auth-tabs,
+  .auth-card .auth-submit {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .auth-card .auth-input-wrap input {
+    min-width: 0;
+    width: 100%;
+  }
+}
