@@ -971,3 +971,175 @@
     min-height: 41px;
   }
 }
+
+/* =========================================
+   UNOVERSE - FINAL MOBILE ALIGNMENT
+========================================= */
+
+@media (max-width: 760px) {
+
+  /* Center the complete page content */
+  .auth-page {
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .auth-header {
+    width: 100%;
+    height: 60px;
+    margin: 0 auto;
+  }
+
+  .auth-brand strong {
+    font-size: 15px;
+  }
+
+  .auth-brand small {
+    font-size: 6px;
+  }
+
+  .header-status {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Main layout centered */
+  .auth-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 18px 0 28px;
+    gap: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Smaller background hero */
+  .auth-showcase {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .showcase-tag {
+    padding: 6px 10px;
+    font-size: 8px;
+    margin: 0 auto;
+  }
+
+  .auth-showcase h1 {
+    font-size: clamp(27px, 7vw, 35px);
+    line-height: 1.12;
+    letter-spacing: -1.3px;
+    margin: 13px 0 9px;
+  }
+
+  .showcase-description {
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Smaller decorative UNO cards */
+  .showcase-cards {
+    justify-content: center;
+    margin: 12px 0 14px;
+    transform: scale(0.78);
+    transform-origin: center;
+  }
+
+  /* Smaller background feature details */
+  .showcase-features {
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 10px auto 0;
+  }
+
+  .showcase-features > div {
+    gap: 5px;
+  }
+
+  .feature-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .showcase-features strong {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .showcase-features small {
+    font-size: 7px;
+  }
+
+  /* Login and signup card */
+  .auth-card {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 22px 19px;
+    box-sizing: border-box;
+  }
+
+  .auth-card h2 {
+    font-size: 24px;
+  }
+
+  /* Keep inputs inside the card */
+  .auth-input-wrap {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .auth-input-wrap input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .auth-footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .auth-page {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .auth-layout {
+    max-width: 100%;
+    gap: 17px;
+    padding-top: 14px;
+  }
+
+  .auth-showcase h1 {
+    font-size: 28px;
+  }
+
+  .showcase-description {
+    font-size: 9px;
+  }
+
+  .showcase-features {
+    gap: 6px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    padding: 19px 15px;
+  }
+}
