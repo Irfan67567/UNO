@@ -783,3 +783,9 @@
     transform: translateY(-25px);
   }
 }
+/* Move Wild Draw Four popup above player cards on mobile */
+@media (max-width: 600px) {
+  .wild-draw-four-overlay {
+    top: 35% !important;
+  }
+}
