@@ -551,480 +551,50 @@
   letter-spacing: 1.2px;
 }
 
+ 
+/* =========================================
+   MOBILE AUTH PAGE - FINAL FIX
+========================================= */
+
 @media (max-width: 950px) {
   .auth-page {
-    padding: 0 5%;
-  }
-
-  .auth-layout {
-    grid-template-columns: 1fr 400px;
-    gap: 35px;
-  }
-
-  .auth-showcase h1 {
-    font-size: 52px;
-  }
-
-  .showcase-features {
-    gap: 15px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
 
 @media (max-width: 760px) {
-  .auth-layout {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-    gap: 35px;
-    padding: 45px 0;
-  }
-
-  .auth-showcase {
-    text-align: center;
-  }
-
-  .auth-showcase h1 {
-    font-size: 47px;
-    letter-spacing: -2px;
-  }
-
-  .showcase-description {
-    margin: 0 auto;
-  }
-
-  .showcase-cards {
-    justify-content: center;
-    margin: 35px 0;
-  }
-
-  .showcase-features {
-    justify-content: center;
-  }
-
-  .auth-card {
-    padding: 27px 23px;
-  }
-
-  .auth-footer {
-    gap: 15px;
-    text-align: center;
-  }
-}
-
-@media (max-width: 420px) {
-  .auth-page {
-    padding: 0 17px;
-  }
 
   .auth-header {
-    height: 75px;
-  }
-
-  .header-status {
-    font-size: 8px;
-    letter-spacing: 0.7px;
-  }
-
-  .auth-showcase h1 {
-    font-size: 39px;
-  }
-
-  .playing-card {
-    width: 69px;
-    height: 100px;
-  }
-
-  .auth-card h2 {
-    font-size: 25px;
-  }
-
-  .auth-footer {
-    font-size: 7px;
-  }
-}
-
-/* =========================================
-   COMPACT MOBILE AUTH PAGE
-========================================= */
-
-@media (max-width: 760px) {
-  .auth-page {
-    padding: 0 20px;
-  }
-
-  .auth-header {
-    height: 62px;
-  }
-
-  .brand-icon {
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-  }
-
-  .brand-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .auth-brand {
-    gap: 9px;
-  }
-
-  .auth-brand strong {
-    font-size: 15px;
-    letter-spacing: 1px;
-  }
-
-  .auth-brand small {
-    font-size: 6px;
-    letter-spacing: 1.2px;
-  }
-
-  .header-status {
-    font-size: 7px;
-    letter-spacing: 0.6px;
-    gap: 6px;
-  }
-
-  .auth-layout {
-    padding: 22px 0 28px;
-    gap: 22px;
-  }
-
-  .showcase-tag {
-    padding: 7px 11px;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .auth-showcase h1 {
-    margin: 15px 0 9px;
-    font-size: clamp(29px, 7vw, 36px);
-    line-height: 1.12;
-    letter-spacing: -1.5px;
-  }
-
-  .showcase-description {
-    max-width: 340px;
-    font-size: 11px;
-    line-height: 1.55;
-  }
-
-  .showcase-cards {
-    justify-content: center;
-    gap: 9px;
-    margin: 17px 0 20px;
-  }
-
-  .playing-card {
-    width: 55px;
-    height: 78px;
-    padding: 6px;
-    border-width: 2px;
-    border-radius: 8px;
-    font-size: 16px;
-  }
-
-  .playing-card small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .showcase-features {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .showcase-features > div {
-    gap: 7px;
-  }
-
-  .feature-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-
-  .feature-icon svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .showcase-features strong {
-    font-size: 8px;
-  }
-
-  .showcase-features small {
-    font-size: 8px;
-    margin-top: 2px;
-  }
-
-  .auth-card {
-    padding: 23px 19px;
-    border-radius: 19px;
-  }
-
-  .auth-symbol {
-    width: 39px;
-    height: 39px;
-  }
-
-  .auth-card h2 {
-    margin: 17px 0 6px;
-    font-size: 24px;
-  }
-
-  .auth-subtitle {
-    font-size: 11px;
-  }
-
-  .auth-tabs {
-    margin: 19px 0;
-  }
-
-  .auth-form > label,
-  .auth-label-row label {
-    margin: 11px 0 7px;
-  }
-
-  .auth-input-wrap {
-    min-height: 44px;
-  }
-
-  .auth-submit {
-    min-height: 46px;
-    margin-top: 17px;
-  }
-
-  .auth-switch {
-    margin-top: 18px;
-  }
-
-  .auth-secure-note {
-    margin-top: 18px;
-    padding-top: 13px;
-  }
-
-  .auth-footer {
-    min-height: 42px;
-    font-size: 7px;
-  }
-}
-
-/* EXTRA SMALL PHONES */
-
-@media (max-width: 420px) {
-  .auth-page {
-    padding: 0 15px;
-  }
-
-  .auth-header {
-    height: 57px;
-  }
-
-  .header-status {
-    font-size: 6px;
-    letter-spacing: 0.4px;
-  }
-
-  .auth-brand strong {
-    font-size: 14px;
-  }
-
-  .auth-brand small {
-    font-size: 5px;
-    letter-spacing: 1px;
-  }
-
-  .auth-layout {
-    padding-top: 17px;
-    gap: 19px;
-  }
-
-  .auth-showcase h1 {
-    font-size: 29px;
-  }
-
-  .showcase-description {
-    font-size: 10px;
-  }
-
-  .showcase-cards {
-    margin: 13px 0 16px;
-  }
-
-  .playing-card {
-    width: 49px;
-    height: 70px;
-  }
-
-  .auth-card {
-    padding: 20px 16px;
-  }
-
-  .auth-card h2 {
-    font-size: 22px;
-  }
-}
-
-/* =========================================
-   SIGNUP PAGE - MOBILE OPTIMIZATION
-========================================= */
-
-@media (max-width: 760px) {
-
-  /* Signup card spacing */
-  .auth-card:has(#confirmPassword) {
-    padding: 20px 18px;
-    margin-top: 0;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-card-top {
-    margin-bottom: 12px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-symbol {
-    width: 38px;
-    height: 38px;
-  }
-
-  .auth-card:has(#confirmPassword) h2 {
-    font-size: 24px;
-    margin: 12px 0 5px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-subtitle {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  /* Login / Signup tabs */
-  .auth-card:has(#confirmPassword) .auth-tabs {
-    margin: 15px 0 17px;
-  }
-
-  /* Form labels */
-  .auth-card:has(#confirmPassword) .auth-form > label {
-    display: block;
-    margin: 10px 0 6px;
-    font-size: 9px;
-    letter-spacing: 1.2px;
-  }
-
-  /* Input fields */
-  .auth-card:has(#confirmPassword) .auth-input-wrap {
-    min-height: 43px;
-    height: 43px;
-    padding: 0 12px;
-    gap: 9px;
-    border-radius: 10px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-input-wrap input {
-    min-width: 0;
-    font-size: 12px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-input-wrap svg {
-    width: 16px;
-    height: 16px;
+    height: 58px;
     flex-shrink: 0;
-  }
-
-  .auth-card:has(#confirmPassword) .username-prefix {
-    font-size: 13px;
-  }
-
-  /* Submit button */
-  .auth-card:has(#confirmPassword) .auth-submit {
-    min-height: 45px;
-    margin-top: 17px;
-    font-size: 11px;
-  }
-
-  /* Bottom links */
-  .auth-card:has(#confirmPassword) .auth-switch {
-    margin-top: 15px;
-    font-size: 10px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-secure-note {
-    margin-top: 15px;
-    padding-top: 12px;
-    font-size: 8px;
-  }
-}
-
-/* Smaller mobile screens */
-@media (max-width: 420px) {
-
-  .auth-card:has(#confirmPassword) {
-    padding: 18px 15px;
-  }
-
-  .auth-card:has(#confirmPassword) h2 {
-    font-size: 22px;
-  }
-
-  .auth-card:has(#confirmPassword) .auth-input-wrap {
-    height: 41px;
-    min-height: 41px;
-  }
-}
-
-/* =========================================
-   UNOVERSE - FINAL MOBILE ALIGNMENT
-========================================= */
-
-@media (max-width: 760px) {
-
-  /* Center the complete page content */
-  .auth-page {
-    width: 100%;
-    padding: 0 16px;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  /* Header */
-  .auth-header {
-    width: 100%;
-    height: 60px;
-    margin: 0 auto;
-  }
-
-  .auth-brand strong {
-    font-size: 15px;
-  }
-
-  .auth-brand small {
-    font-size: 6px;
   }
 
   .header-status {
     font-size: 7px;
     letter-spacing: 0.5px;
+    gap: 6px;
   }
 
-  /* Main layout centered */
   .auth-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     justify-items: center;
     align-items: start;
     width: 100%;
-    max-width: 460px;
+    max-width: 440px;
     margin: 0 auto;
-    padding: 18px 0 28px;
-    gap: 20px;
-    box-sizing: border-box;
+    padding: 12px 0 20px !important;
+    gap: 12px !important;
+    flex: none;
   }
 
-  /* Smaller background hero */
+  /* Compact background section */
   .auth-showcase {
     width: 100%;
+    max-width: 100%;
     text-align: center;
-    margin: 0 auto;
+    margin: 0;
   }
 
   .showcase-tag {
@@ -1034,33 +604,28 @@
   }
 
   .auth-showcase h1 {
-    font-size: clamp(27px, 7vw, 35px);
-    line-height: 1.12;
-    letter-spacing: -1.3px;
-    margin: 13px 0 9px;
+    font-size: 29px !important;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin: 10px 0 7px;
   }
 
   .showcase-description {
-    max-width: 340px;
+    max-width: 330px;
     margin: 0 auto;
-    font-size: 10px;
-    line-height: 1.5;
+    font-size: 9px;
+    line-height: 1.4;
   }
 
-  /* Smaller decorative UNO cards */
+  /* Hide decorative cards to save vertical space */
   .showcase-cards {
-    justify-content: center;
-    margin: 12px 0 14px;
-    transform: scale(0.78);
-    transform-origin: center;
+    display: none;
   }
 
-  /* Smaller background feature details */
   .showcase-features {
     justify-content: center;
-    align-items: center;
     gap: 9px;
-    margin: 10px auto 0;
+    margin: 13px 0 0;
   }
 
   .showcase-features > div {
@@ -1068,177 +633,89 @@
   }
 
   .feature-icon {
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
   }
 
   .showcase-features strong {
     font-size: 7px;
-    letter-spacing: 0.7px;
   }
 
   .showcase-features small {
     font-size: 7px;
+    margin-top: 2px;
   }
 
-  /* Login and signup card */
+  /* Complete rounded form card */
   .auth-card {
-    width: 100%;
+    display: block;
+    width: 100% !important;
     max-width: 440px;
-    min-width: 0;
-    margin: 0 auto;
-    padding: 22px 19px;
+    margin: 0 auto !important;
+    padding: 20px 17px;
     box-sizing: border-box;
+    position: relative;
+    transform: none !important;
   }
 
   .auth-card h2 {
     font-size: 24px;
+    margin-top: 15px;
   }
 
-  /* Keep inputs inside the card */
+  .auth-tabs {
+    margin: 17px 0;
+  }
+
+  .auth-form > label,
+  .auth-label-row label {
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
   .auth-input-wrap {
+    min-height: 43px;
     width: 100%;
-    box-sizing: border-box;
   }
 
-  .auth-input-wrap input {
-    min-width: 0;
-    width: 100%;
+  .auth-submit {
+    min-height: 45px;
+    margin-top: 17px;
+  }
+
+  .auth-switch {
+    margin-top: 15px;
+  }
+
+  .auth-secure-note {
+    margin-top: 16px;
+    padding-top: 12px;
   }
 
   .auth-footer {
     justify-content: center;
     flex-wrap: wrap;
+    gap: 10px;
     text-align: center;
   }
 }
 
-/* Small phones */
 @media (max-width: 420px) {
   .auth-page {
-    padding-left: 13px;
-    padding-right: 13px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .auth-layout {
     max-width: 100%;
-    gap: 17px;
-    padding-top: 14px;
+    gap: 9px !important;
   }
 
   .auth-showcase h1 {
-    font-size: 28px;
-  }
-
-  .showcase-description {
-    font-size: 9px;
-  }
-
-  .showcase-features {
-    gap: 6px;
+    font-size: 27px !important;
   }
 
   .auth-card {
-    max-width: 100%;
-    padding: 19px 15px;
-  }
-}
-
-/* =========================================
-   SIGNUP - CENTERED MOBILE CARD
-========================================= */
-
-@media (max-width: 760px) {
-
-  .auth-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    padding-top: 10px;
-    padding-bottom: 25px;
-    width: 100%;
-    max-width: 460px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  /* Reduce background section height */
-  .auth-showcase {
-    width: 100%;
-    margin: 0;
-  }
-
-  .showcase-tag {
-    margin-bottom: 8px;
-  }
-
-  .auth-showcase h1 {
-    font-size: 29px;
-    line-height: 1.08;
-    margin: 8px 0;
-  }
-
-  .showcase-description {
-    font-size: 9px;
-    line-height: 1.4;
-  }
-
-  /* Remove excess space from decorative cards */
-  .showcase-cards {
-    margin: 5px 0 8px;
-    transform: scale(0.65);
-  }
-
-  .showcase-features {
-    margin-top: 5px;
-    margin-bottom: 0;
-  }
-
-  /* Center the complete signup card */
-  .auth-card {
-    display: block;
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-    padding: 20px 18px;
-    box-sizing: border-box;
-    transform: none;
-    left: auto;
-    right: auto;
-  }
-
-  /* Keep signup inputs aligned */
-  .auth-card .auth-input-wrap {
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-/* Extra compact phones */
-@media (max-width: 420px) {
-  .auth-layout {
-    gap: 5px;
-    padding-top: 8px;
-  }
-
-  .auth-showcase h1 {
-    font-size: 27px;
-  }
-
-  .showcase-description {
-    font-size: 9px;
-  }
-
-  .showcase-cards {
-    margin: 0;
-    transform: scale(0.55);
-  }
-
-  .auth-card {
-    max-width: 100%;
-    padding: 18px 15px;
+    padding: 18px 14px;
   }
 }
