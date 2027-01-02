@@ -719,3 +719,22 @@
     padding: 18px 14px;
   }
 }
+
+@media (max-width: 760px) {
+  .auth-layout {
+    padding-top: 2px !important;
+    gap: 3px !important;
+  }
+
+  .auth-showcase {
+    margin-bottom: -5px;
+  }
+
+  .showcase-features {
+    margin-top: 6px !important;
+  }
+
+  .auth-card {
+    margin-top: -8px !important;
+  }
+}
