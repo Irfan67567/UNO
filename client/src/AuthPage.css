@@ -778,3 +778,8 @@
     width: 100%;
   }
 }
+@media (max-width: 760px) {
+  .auth-card.signup-mode {
+    transform: translateY(-25px);
+  }
+}

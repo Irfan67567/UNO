@@ -234,7 +234,7 @@ export default function AuthPage({ onContinue }: AuthPageProps) {
           </div>
         </div>
 
-        <div className="auth-card">
+        <div className={`auth-card ${mode === "signup" ? "signup-mode" : "login-mode"}`}>
           <div className="auth-card-top">
             <div className="auth-symbol">
               {mode === "login" ? (
